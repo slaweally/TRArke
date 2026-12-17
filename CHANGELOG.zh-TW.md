@@ -2,6 +2,12 @@
 
 由 `cargo xtask version` 從 `.changeset/` 的檔案產生；英文版是 [CHANGELOG.md](CHANGELOG.md)。
 
+## 0.13.3 (2026-12-17)
+
+### 修正
+
+- TRArke 有自己的安裝程式，可直接覆蓋安裝 Arke，並從 TRArke 的版本更新
+
 ## 0.13.2 (2026-12-15)
 
 ### 修正

@@ -1479,18 +1479,6 @@ fn cmd_publish(args: &[String]) -> Result<()> {
         uploads.push((sig, format!("{name}.minisig")));
     }
     uploads.push((root().join("dist").join(LICENSES), LICENSES.to_owned()));
-    // Each Windows exe's symbols, for reading crash logs (#1356). Not signed: Arke never downloads
-    // them, and a PDB that doesn't belong to the exe simply matches nothing.
-    for arch in arches(args)? {
-        let exe = root().join("dist").join(exe_name(&version, arch));
-        if !packaged.contains(&exe) {
-            continue;
-        }
-        let name = pdb_name(&version, arch);
-        let pdb = root().join("dist").join(&name);
-        ensure!(pdb.is_file(), "{} not found", pdb.display());
-        uploads.push((pdb, name));
-    }
     for (file, name) in &uploads {
         ensure!(file.is_file(), "{} not found for {name}", file.display());
     }

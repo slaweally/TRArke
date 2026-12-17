@@ -1,4 +1,4 @@
-﻿; Arke's installer (Inno Setup 6.7.4 or later; 6.6 brought dark mode).
+; Arke's installer (Inno Setup 6.7.4 or later; 6.6 brought dark mode).
 ;
 ;   iscc /DAppVersion=0.4.0 /DArch=x64 /DSourceExe=..\dist\arke-0.4.0.exe /O..\dist installer\arke.iss
 ;
@@ -63,16 +63,16 @@
 
 [Setup]
 AppId={{3593FF9D-559F-4CAF-98F5-21A310C846D4}
-AppName=Arke
+AppName=TRArke
 AppVersion={#AppVersion}
-AppVerName=Arke {#AppVersion}
-AppPublisher=Arke contributors
-AppPublisherURL=https://github.com/Koimsurai/Arke
-AppSupportURL=https://github.com/Koimsurai/Arke/issues
-AppUpdatesURL=https://github.com/Koimsurai/Arke/releases
+AppVerName=TRArke {#AppVersion}
+AppPublisher=TRArke (slaweally)
+AppPublisherURL=https://github.com/slaweally/TRArke
+AppSupportURL=https://github.com/slaweally/TRArke/issues
+AppUpdatesURL=https://github.com/slaweally/TRArke/releases
 VersionInfoVersion={#Copy(AppVersion, 1, Pos("-", AppVersion + "-") - 1)}
-VersionInfoProductName=Arke
-VersionInfoDescription=Arke setup
+VersionInfoProductName=TRArke
+VersionInfoDescription=TRArke setup
 DefaultDirName={autopf}\Arke
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
@@ -84,7 +84,7 @@ MinVersion=10.0.17763
 OutputBaseFilename=arke-{#AppVersion}{#ArchSuffix}-setup
 SetupIconFile=..\crates\app\assets\brand\arke.ico
 UninstallDisplayIcon={app}\arke.exe
-UninstallDisplayName=Arke
+UninstallDisplayName=TRArke
 WizardStyle=modern {#WizardMode}
 WizardSizePercent=100
 WizardImageFile=wizard-100.bmp,wizard-125.bmp,wizard-150.bmp,wizard-175.bmp,wizard-200.bmp
@@ -111,6 +111,7 @@ SetupLogging=yes
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 #if ZhTw
 Name: "zhtw"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
 #endif
@@ -134,7 +135,8 @@ zhcn.WindowsVersionNotSupported=这是 Arke 的 ARM64 版，给使用 ARM 处理
 #endif
 
 [CustomMessages]
-en.KeepSettings=Keep your Arke settings, pinned folders and workspaces for next time?
+en.KeepSettings=Keep your TRArke settings, pinned folders and workspaces for next time?
+tr.KeepSettings=TRArke ayarları, sabitlenen klasörler ve çalışma alanları bir sonraki kurulum için saklansın mı?
 #if ZhTw
 zhtw.KeepSettings=要保留 Arke 的設定、釘選的資料夾和工作區，下次安裝時繼續使用嗎？
 #endif
@@ -144,6 +146,11 @@ zhcn.KeepSettings=要保留 Arke 的设置、固定的文件夹和工作区，�
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
+[InstallDelete]
+; The shortcuts of an Arke installed over: TRArke has its own.
+Type: files; Name: "{autoprograms}\Arke.lnk"
+Type: files; Name: "{autodesktop}\Arke.lnk"
 
 [Files]
 Source: "{#SourceExe}"; DestDir: "{app}"; DestName: "arke.exe.new"; Flags: ignoreversion; AfterInstall: PutNewIn
@@ -156,8 +163,9 @@ Type: files; Name: "{app}\arke.exe.kept*"
 [Icons]
 ; The installed copy's AppUserModelID (`crates/platform/src/windows/app_id.rs`): pinned from
 ; these, Arke shares the taskbar button of its windows (#589).
-Name: "{autoprograms}\Arke"; Filename: "{app}\arke.exe"; AppUserModelID: "Koimsurai.Arke"
-Name: "{autodesktop}\Arke"; Filename: "{app}\arke.exe"; AppUserModelID: "Koimsurai.Arke"; Tasks: desktopicon
+Name: "{autoprograms}\TRArke"; Filename: "{app}\arke.exe"; AppUserModelID: "Koimsurai.Arke"
+Name: "{autodesktop}\TRArke"; Filename: "{app}\arke.exe"; AppUserModelID: "Koimsurai.Arke"; Tasks: desktopicon
+Name: "{autodesktop}\TRArke"; Filename: "{app}\arke.exe"; AppUserModelID: "Koimsurai.Arke"; Check: HadArkeDesktopIcon
 
 [Registry]
 ; All users only (#451): "Open folders in Arke" points folders at Arke's COM class from HKCU, but a
@@ -173,7 +181,7 @@ Root: HKLM; Subkey: "Software\Classes\AppID\{{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E33
 [Run]
 ; Each Arke started here says so (`--from-setup`, and 0 in `--after-update 0`): it starts itself
 ; again through the desktop shell, or the programs it opens stay tied to Setup (#414).
-Filename: "{app}\arke.exe"; Parameters: "--from-setup"; Description: "{cm:LaunchProgram,Arke}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\arke.exe"; Parameters: "--from-setup"; Description: "{cm:LaunchProgram,TRArke}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 ; After an update Arke reopens the tabs that were open (`--after-update`; 0: the old process is
 ; already gone, there is nothing to wait for).
 Filename: "{app}\arke.exe"; Parameters: "--after-update 0"; Check: LaunchAfterUpdate; Flags: nowait runasoriginaluser
@@ -194,6 +202,13 @@ var
   Installed: Boolean;
   { [Run] starts whatever arke.exe is there, the old one too. }
   StartedByRun: Boolean;
+  { Arke had a desktop shortcut before [InstallDelete] took it. }
+  DesktopIconBefore: Boolean;
+
+function HadArkeDesktopIcon: Boolean;
+begin
+  Result := DesktopIconBefore;
+end;
 
 function HasParam(Name: String): Boolean;
 begin
@@ -284,12 +299,41 @@ begin
     'Software\Classes\CLSID');
 end;
 
+{ An Arke running from somewhere else (a portable or older copy) would keep answering for the one
+  just installed. Each is asked to quit by its own exe, as the signed-in user: never run a file
+  from a user's folder as administrator. }
+procedure QuitOtherCopies;
+var
+  Locator, Services, Items, Item: Variant;
+  I, Code: Integer;
+  Path: String;
+begin
+  try
+    Locator := CreateOleObject('WbemScripting.SWbemLocator');
+    Services := Locator.ConnectServer('.', 'root\CIMV2');
+    Items := Services.ExecQuery('SELECT ExecutablePath FROM Win32_Process WHERE Name = ''arke.exe''');
+    for I := 0 to Items.Count - 1 do
+    begin
+      Item := Items.ItemIndex(I);
+      if not VarIsNull(Item.ExecutablePath) then
+      begin
+        Path := Item.ExecutablePath;
+        if CompareText(Path, Exe) <> 0 then
+          ExecAsOriginalUser(Path, '--quit', '', SW_HIDE, ewWaitUntilTerminated, Code);
+      end;
+    end;
+  except
+    Log(GetExceptionMessage);
+  end;
+end;
+
 { Ask a running Arke to quit. Nothing happens when none is running. }
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Code: Integer;
 begin
   Result := '';
+  DesktopIconBefore := FileExists(ExpandConstant('{autodesktop}\Arke.lnk'));
   Exe := ExpandConstant('{app}\arke.exe');
   Kept := Exe + '.kept';
   if not RegQueryStringValue(HKA, UninstallKey, 'DisplayVersion', KeptVersion) then
@@ -299,6 +343,7 @@ begin
     { Returns once Arke is gone (up to 10 s). What still runs keeps the old file. }
     Exec(Exe, '--quit', '', SW_HIDE, ewWaitUntilTerminated, Code);
   end;
+  QuitOtherCopies;
 end;
 
 { The new program file is there as arke.exe.new (before [Run]): it takes the place of the old one if

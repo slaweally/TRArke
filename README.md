@@ -12,10 +12,13 @@ GPU-rendered, written in Rust, one small exe. Add a language with a single JSON 
 
 ## Download
 
-Get `arke.exe` from [Releases](https://github.com/slaweally/TRArke/releases). It is portable: run it
-from any folder. It is not code-signed, so Windows SmartScreen may ask for confirmation.
+**[arke-setup.exe](https://github.com/slaweally/TRArke/releases/latest/download/arke-setup.exe)**
+installs TRArke. If Arke is already installed, it installs over it and keeps your settings; there is
+nothing to uninstall first. Prefer no installer?
+[arke.exe](https://github.com/slaweally/TRArke/releases/latest/download/arke.exe) is portable.
 
-TRArke does not update itself yet; take new versions from the same page.
+TRArke looks for new releases, verifies their signature and installs them when it next restarts
+(Settings › About). The files are not code-signed, so Windows SmartScreen may ask for confirmation.
 
 ## Features
 

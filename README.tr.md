@@ -12,11 +12,14 @@ GPU ile çizilir, Rust ile yazılmıştır, tek küçük exe. Tek bir JSON dosya
 
 ## İndirme
 
-`arke.exe` dosyasını [Releases](https://github.com/slaweally/TRArke/releases) sayfasından indirin.
-Kurulum gerektirmez, herhangi bir klasörden çalışır. Kod imzası olmadığı için Windows SmartScreen
-onay isteyebilir.
+**[arke-setup.exe](https://github.com/slaweally/TRArke/releases/latest/download/arke-setup.exe)**
+TRArke'yi kurar. Arke zaten kuruluysa üzerine kurar ve ayarlarınızı korur; önce bir şey kaldırmanız
+gerekmez. Kurulum istemiyorsanız
+[arke.exe](https://github.com/slaweally/TRArke/releases/latest/download/arke.exe) taşınabilir sürümdür.
 
-TRArke şimdilik kendini güncellemez; yeni sürümleri aynı sayfadan alın.
+Dil, Windows diliniz Türkçe ise kendiliğinden Türkçe olur. TRArke yeni sürümleri kendisi denetler,
+imzasını doğrular ve bir sonraki açılışta kurar (Ayarlar › Hakkında). Dosyalar kod imzalı olmadığı
+için Windows SmartScreen onay isteyebilir.
 
 ## Özellikler
 
